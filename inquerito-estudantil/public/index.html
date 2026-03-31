@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquérito Académico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen py-12 px-4">
+    <div class="max-w-3xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden">
+        
+        <div class="bg-blue-800 p-8 text-white text-center">
+            <h1 class="text-3xl font-bold italic tracking-tight">Questionário</h1>
+            <p class="mt-4 text-sm opacity-90 leading-relaxed max-w-xl mx-auto">
+                O presente questionário é anónimo e destina-se para recolha de opinião dos estudantes acerca da organização da semana académica. Solicito a sua gentileza para responder. Agradeço desde já a sua colaboração.
+            </p>
+        </div>
+
+        <form id="surveyForm" class="p-8 space-y-12">
+            
+            <section class="space-y-6">
+                <h2 class="text-xl font-bold text-blue-900 border-b-2 border-blue-100 pb-2">I. Dados Gerais</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-3">1. Sexo:</label>
+                        <div class="flex space-x-6">
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="sexo" value="Masculino" required class="w-4 h-4"> <span>Masculino</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="sexo" value="Feminino" class="w-4 h-4"> <span>Feminino</span></label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-3">2. Faixa etária:</label>
+                        <select name="faixa_etaria" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="Menos de 18 anos">Menos de 18 anos</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="Mais de 45">Mais de 45</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-3">3. Qual é o seu curso?</label>
+                        <input type="text" name="curso" placeholder="Escreva o nome do curso" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-3">4. Qual é o ano do curso?</label>
+                        <select name="ano_curso" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                            <option value="" disabled selected>Selecione o ano...</option>
+                            <option value="1º Ano">1º Ano</option>
+                            <option value="2º Ano">2º Ano</option>
+                            <option value="3º Ano">3º Ano</option>
+                            <option value="4º Ano">4º Ano</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-10">
+                <h2 class="text-xl font-bold text-blue-900 border-b-2 border-blue-100 pb-2 italic">
+                    II. Assinale com X na opção que melhor representa a sua opinião
+                </h2>
+
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="font-bold text-gray-800 mb-4">5. Participa habitualmente nas actividades da semana académica?</p>
+                    <div class="flex space-x-10">
+                        <label class="flex items-center space-x-2"><input type="radio" name="participa_atividades" value="Sim" required> <span>Sim</span></label>
+                        <label class="flex items-center space-x-2"><input type="radio" name="participa_atividades" value="Não"> <span>Não</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="font-bold text-gray-800 mb-4">6. Na sua opinião, a semana académica é produtiva para a sua formação académica?</p>
+                    <div class="flex flex-wrap gap-6">
+                        <label class="flex items-center space-x-2"><input type="radio" name="produtiva_formacao" value="Sim" required> <span>Sim</span></label>
+                        <label class="flex items-center space-x-2"><input type="radio" name="produtiva_formacao" value="Não"> <span>Não</span></label>
+                        <label class="flex items-center space-x-2"><input type="radio" name="produtiva_formacao" value="Mais ou menos"> <span>Mais ou menos</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="font-bold text-gray-800 mb-4">7. Concorda que durante a semana académica, devam decorrer aulas normais?</p>
+                    <div class="flex space-x-10">
+                        <label class="flex items-center space-x-2"><input type="radio" name="concorda_aulas_normais" value="Sim" required> <span>Sim</span></label>
+                        <label class="flex items-center space-x-2"><input type="radio" name="concorda_aulas_normais" value="Não"> <span>Não</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="font-bold text-gray-800 mb-4">8. Teria interesse em participar em palestras apenas se forem relacionadas com o seu curso?</p>
+                    <div class="flex space-x-8 mb-4">
+                        <label><input type="radio" name="interesse_palestras_curso" value="Sim" required> Sim</label>
+                        <label><input type="radio" name="interesse_palestras_curso" value="Não"> Não</label>
+                        <label><input type="radio" name="interesse_palestras_curso" value="Talvez"> Talvez</label>
+                    </div>
+                    <label class="block text-sm font-semibold mb-2">Porquê?</label>
+                    <textarea name="porque_palestras" class="w-full p-3 border rounded-lg h-24 outline-none focus:ring-2 focus:ring-blue-500" placeholder="Justifique a sua resposta..."></textarea>
+                </div>
+
+                <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+                    <p class="font-bold text-blue-900 mb-6 text-lg">9. Na sua opinião, a semana académica deveria:</p>
+                    <div class="space-y-4">
+                        <label class="flex items-start space-x-3 cursor-pointer"><input type="radio" name="opiniao_futuro_academica" value="Acabar com a semana Académica" required class="mt-1"> <span>Acabar com a semana Académica?</span></label>
+                        <label class="flex items-start space-x-3 cursor-pointer"><input type="radio" name="opiniao_futuro_academica" value="Manter-se como está atualmente"> <span>Manter-se como está actualmente?</span></label>
+                        <label class="flex items-start space-x-3 cursor-pointer"><input type="radio" name="opiniao_futuro_academica" value="Ter aulas normais + palestras opcionais"> <span>Ter aulas normais + palestras opcionais?</span></label>
+                        <label class="flex items-start space-x-3 cursor-pointer"><input type="radio" name="opiniao_futuro_academica" value="Ser apenas compostas por palestras"> <span>Ser apenas compostas por palestras.</span></label>
+                        <label class="flex items-start space-x-3 cursor-pointer"><input type="radio" name="opiniao_futuro_academica" value="Ser reformulada"> <span>Ser reformulada.</span></label>
+                    </div>
+                </div>
+            </section>
+
+            <button type="submit" class="w-full bg-blue-800 hover:bg-blue-900 text-white font-bold py-5 rounded-xl shadow-lg transition-all transform active:scale-95 uppercase tracking-widest">
+                Submeter Respostas
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('surveyForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            
+            try {
+                const res = await fetch('/api/responder', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                if(res.ok) {
+                    alert('Muito obrigado! Resposta guardada.');
+                    e.target.reset();
+                } else { alert('Erro ao enviar dados.'); }
+            } catch (err) { alert('Erro de conexão.'); }
+        };
+    </script>
+</body>
+</html>
